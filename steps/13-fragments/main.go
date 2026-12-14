@@ -65,9 +65,9 @@ func (a *app) home(w http.ResponseWriter, r *http.Request) (Node, error) {
 		return serverErrorPage(), err
 	}
 
-	body := Group{ hatList(hats) }
+	body := Group{hatList(hats)}
 	if !wantsFragment(r) {
-		body = Group{ header(), hatList(hats) }
+		body = Group{header(), hatList(hats)}
 	}
 	if wantsFragment(r) {
 		return body, nil
@@ -76,9 +76,9 @@ func (a *app) home(w http.ResponseWriter, r *http.Request) (Node, error) {
 }
 
 func (a *app) newHat(w http.ResponseWriter, r *http.Request) (Node, error) {
-	body := Group{ newHatPage(hatForm{}, nil) }
+	body := Group{newHatPage(hatForm{}, nil)}
 	if !wantsFragment(r) {
-		body = Group{ header(), newHatPage(hatForm{}, nil) }
+		body = Group{header(), newHatPage(hatForm{}, nil)}
 	}
 	if wantsFragment(r) {
 		return body, nil
@@ -100,9 +100,9 @@ func (a *app) createHat(w http.ResponseWriter, r *http.Request) (Node, error) {
 
 	hat, errs := form.validate()
 	if len(errs) > 0 {
-		body := Group{ newHatPage(form, errs) }
+		body := Group{newHatPage(form, errs)}
 		if !wantsFragment(r) {
-			body = Group{ header(), newHatPage(form, errs) }
+			body = Group{header(), newHatPage(form, errs)}
 		}
 		if wantsFragment(r) {
 			return body, validationError{}
@@ -133,9 +133,9 @@ func (a *app) showHat(w http.ResponseWriter, r *http.Request) (Node, error) {
 		return serverErrorPage(), err
 	}
 
-	body := Group{ hatPage(h) }
+	body := Group{hatPage(h)}
 	if !wantsFragment(r) {
-		body = Group{ header(), hatPage(h) }
+		body = Group{header(), hatPage(h)}
 	}
 	if wantsFragment(r) {
 		return body, nil
@@ -144,9 +144,9 @@ func (a *app) showHat(w http.ResponseWriter, r *http.Request) (Node, error) {
 }
 
 func (a *app) notFound(w http.ResponseWriter, r *http.Request) (Node, error) {
-	body := Group{ notFoundPage() }
+	body := Group{notFoundPage()}
 	if !wantsFragment(r) {
-		body = Group{ header(), notFoundPage() }
+		body = Group{header(), notFoundPage()}
 	}
 	if wantsFragment(r) {
 		return body, notFoundError{}
