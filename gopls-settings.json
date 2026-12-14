@@ -1,0 +1,9 @@
+{
+  "gopls": {
+    "analyses": {
+      "ST1001": false
+    },
+    "staticcheck": true,
+    "gofumpt": true
+  }
+}
